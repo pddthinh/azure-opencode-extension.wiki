@@ -1,4 +1,4 @@
-# Azure OpenCode Extension Deployment Guide
+
 
 ## Introduction
 
