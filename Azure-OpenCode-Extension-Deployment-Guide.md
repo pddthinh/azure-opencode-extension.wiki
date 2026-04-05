@@ -1,5 +1,3 @@
-
-
 ## Introduction
 
 - Integrate OpenCode AI into Azure DevOps pipelines
@@ -32,7 +30,9 @@ llama-server -hf ggml-org/gpt-oss-20b-GGUF --n-cpu-moe 12 -c 32768 --jinja --no-
 The above parameters depend on the machine hardware; refer to this for more details
 https://github.com/ggml-org/llama.cpp/discussions/15396
 
-### Configure llama.cpp with an API key
+### Configure API key
+
+By using an API key, you can authenticate access to your LLM to allow only requests that have the correct key.
 
 * Create an API key (any string/secret) and save to a file
 * Start the server with these params
@@ -42,9 +42,9 @@ With this setup, all the requests must use the following HTTP header:
 ```
 Authorization: Bearer <your-api-key>
 ```
-### llama.cpp web UI
+### Web UI
 
-After executing the `llama-server`, there is a web UI running at http://localhost:8080
+After executing the `llama-server`, there is a web UI running at http://localhost:8080. This provides a user-friendly way to interact with the model from a browser.
 
 * When the API key is enabled, follow these steps to access the web UI with Chrome:
   * Install the ModHeader extension https://chromewebstore.google.com/detail/modheader-modify-http-hea/idgpnmonknjnojddfkpgkljpfnnfcklj?hl=en
@@ -95,3 +95,47 @@ $ brew install anomalyco/tap/opencode
       },
 ```
 
+## Setup a local Azure pipeline agent
+
+Refer to [Self-hosted agents](https://learn.microsoft.com/en-us/azure/devops/pipelines/agents/agents?view=azure-devops&tabs=yaml%2Cbrowser#install) for details.
+
+Here are the main steps:
+
+### Step 1 - Create a self-hosted agent pool
+
+* Need to be done by a **project Administrator**
+* Inside project -> Project Settings -> Agent pools -> Add pool
+Select the **Self-Hosted** type
+
+<img src="https://github.com/user-attachments/assets/59e79293-e0d9-4e7d-a065-716cb63daeb2" width="20%" height="20%">
+
+### Step 2 - Create a Personal Access Token (PAT)
+
+* Go to the User Settings menu at the top-right of the Azure portal, select **Personal Access Tokens**
+
+<img src="https://github.com/user-attachments/assets/c4ac171d-deac-4b9d-a25c-8235ca2c9c81" width="20%" height="20%">
+
+* Make sure to grant **Read & Manage** permission for the Agent Pool scope
+
+<img src="https://github.com/user-attachments/assets/b3f5d185-9f94-41c9-b415-fe4a75a71535" width="20%" height="20%">
+
+* Save the generated token as it is only shown once!
+
+### Step 3 - Set up a local machine as an agent
+
+* Inside the project's agent pool view, select the pool created above, then **New agent**
+* Download the agent package for your machine
+  * On a MAC, execute this command to **clear extended attributes** inside the package
+```bash
+xattr -c vsts-agent-osx-x64-V.v.v.tar.gz
+```
+Not doing this will cause multiple permission errors when running the scripts.
+* Once unzipped, configure the local machine
+```bash
+./config.sh
+```
+Input the requested info to complete the registration.
+
+<img src="https://github.com/user-attachments/assets/9cf97632-2a05-440f-9220-ba23c91d1411" width="20%" height="20%">
+
+* Confirm the agent is shown inside the pool view in **Active** status.
