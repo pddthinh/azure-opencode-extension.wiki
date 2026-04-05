@@ -101,7 +101,7 @@ Refer to [Self-hosted agents](https://learn.microsoft.com/en-us/azure/devops/pip
 
 Here are the main steps:
 
-### Step 1 - Create a self-hosted agent pool
+### Create a self-hosted agent pool
 
 * Need to be done by a **project Administrator**
 * Inside project -> Project Settings -> Agent pools -> Add pool
@@ -109,7 +109,7 @@ Select the **Self-Hosted** type
 
 <img src="https://github.com/user-attachments/assets/59e79293-e0d9-4e7d-a065-716cb63daeb2" width="20%" height="20%">
 
-### Step 2 - Create a Personal Access Token (PAT)
+### Create a Personal Access Token (PAT)
 
 * Go to the User Settings menu at the top-right of the Azure portal, select **Personal Access Tokens**
 
@@ -121,7 +121,7 @@ Select the **Self-Hosted** type
 
 * Save the generated token as it is only shown once!
 
-### Step 3 - Set up a local machine as an agent
+### Configure the agent
 
 * Inside the project's agent pool view, select the pool created above, then **New agent**
 * Download the agent package for your machine
@@ -136,6 +136,6 @@ Not doing this will cause multiple permission errors when running the scripts.
 ```
 Input the requested info to complete the registration.
 
-<img src="https://github.com/user-attachments/assets/9cf97632-2a05-440f-9220-ba23c91d1411" width="20%" height="20%">
+<img src="https://github.com/user-attachments/assets/9cf97632-2a05-440f-9220-ba23c91d1411" width="50%" height="50%">
 
 * Confirm the agent is shown inside the pool view in **Active** status.
