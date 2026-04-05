@@ -13,7 +13,7 @@ The following sections will describe these steps in detail.
 
 These steps are for a MacOS environment, but if you are on MS Windows or Linux, you should find similar commands.
 
-## Install a local LLM with llama.cpp & GPT OSS
+## Install llama.cpp & GPT OSS
 
 - [llama.cpp](https://github.com/ggml-org/llama.cpp) is an open-sourced LLM inference. It provides a simple way to interact with famous LLM models like **openai/gpt**, **LLaMA**, **Qwen models**, ...
 
@@ -37,6 +37,7 @@ https://github.com/ggml-org/llama.cpp/discussions/15396
 * Create an API key (any string/secret) and save to a file
 * Start the server with these params
 `--host 0.0.0.0 --api-key-file <PATH-TO-FILE>`
+
 With this setup, all the requests must use the following HTTP header:
 ```
 Authorization: Bearer <your-api-key>
@@ -55,7 +56,7 @@ After executing the `llama-server`, there is a web UI running at http://localhos
 
 <img src="https://github.com/user-attachments/assets/49600f87-c135-4e26-ba8e-fbfc4555a0ee" width="30%" height="30%">
 
-## Install and configure OpenCode
+## Install OpenCode
 
 [OpenCode](https://opencode.ai/docs/) is an open source AI coding agent. It provides a flexible way to connect with a variety of LLM inference backends, while building on the OpenAI-compatible interface to make integration into your AI solutions more reliable and straightforward.
 
