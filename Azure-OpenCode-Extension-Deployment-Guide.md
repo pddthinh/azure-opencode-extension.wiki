@@ -109,7 +109,7 @@ Select the **Self-Hosted** type
 
 <img src="https://github.com/user-attachments/assets/59e79293-e0d9-4e7d-a065-716cb63daeb2" width="20%" height="20%">
 
-### Create a Personal Access Token (PAT)
+### Create a PAT
 
 * Go to the User Settings menu at the top-right of the Azure portal, select **Personal Access Tokens**
 
@@ -139,3 +139,55 @@ Input the requested info to complete the registration.
 <img src="https://github.com/user-attachments/assets/9cf97632-2a05-440f-9220-ba23c91d1411" width="50%" height="50%">
 
 * Confirm the agent is shown inside the pool view in **Active** status.
+
+## Integrate the OpenCode extension
+
+Once deployed into an organization, the OpenCode pipeline extension can be integrated as follows:
+
+### Create a pipeline config
+
+An example `azure_pipelines.yml` file to use the extension
+
+```yml
+trigger:
+  branches:
+    exclude:
+      - '*'
+
+pr:
+  branches:
+    include:
+      - '*'
+
+stages:
+- stage: CodeReview
+  displayName: 'Code Review'
+  # Refer: https://stackoverflow.com/a/62692683/4234055
+  pool:
+    name: '<YOUR-POOL-NAME>'
+    demands:
+      - Agent.Name -equals <YOUR-AGENT-NAME>
+  jobs:
+    - job: CodeReview
+    steps:
+      - task: OpenCodePrRewiew@1
+      inputs:
+        ocProvider: 'llama-cpp-Thinh-Local'
+        ocModel: 'ms-phi3-mini'
+        ocAgent: 'local-assistant'
+        ocPrompt: 'Hi'
+```
+
+In which:
+* The `pool` section specifies the job to be executed on the exact pool and agent.
+* The `task` section requests to use the custom `OpenCodePrReview` extension with some input arguments
+
+### Demo
+
+Here are some screenshots of the pipeline log and PR comment (a response from the LLM)
+
+<img src="https://github.com/user-attachments/assets/fdc76612-15a9-418e-a9b1-bfd92ae23b8c" width="50%" height="50%"><br>
+<img src="https://github.com/user-attachments/assets/25f4d786-c8dc-4e51-99b7-0742058e71fe" width="50%" height="50%">
+
+
+
