@@ -1,3 +1,4 @@
+Refer to the [Deployment Guide](https://github.com/pddthinh/azure-opencode-extension/wiki/Azure-OpenCode-Extension-Deployment-Guide) for detailed instructions.
 
 Once deployed into an organization, the OpenCode pipeline extension can be integrated as follows:
 
